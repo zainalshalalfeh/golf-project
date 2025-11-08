@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - تسجيل الدخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: all 0.5s ease-in-out;
+            overflow-x: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1a5c1a, #98fb98); /* اللون الافتراضي */
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+            direction: ltr; /* تثبيت الاتجاه */
+            flex-direction: row-reverse; /* عكس ترتيب العناصر */
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(152, 251, 152, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(152, 251, 152, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #98fb98;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #98fb98;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98fb98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #228B22;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98fb98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #228B22;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98fb98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #4CAF50;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #3e8e41;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .login-section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9); /* اللون الافتراضي */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #1A5C1A; /* اللون الافتراضي */
+            z-index: 2;
+            max-width: 400px;
+            width: 100%;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .login-form input {
+            padding: 10px;
+            border: 2px solid #1A5C1A; /* اللون الافتراضي */
+            border-radius: 5px;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form input:focus {
+            border-color: #98FB98; /* اللون الافتراضي عند التركيز */
+            outline: none;
+        }
+
+        .login-form button {
+            background: #1A5C1A; /* اللون الافتراضي */
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .login-form button:hover {
+            background: #98FB98;
+            color: #1A5C1A;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98fb98;
+            color: #228B22;
+            border: 2px solid #228B22;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #228B22;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98fb98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #4285f4;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="backgroundCanvas"></canvas>
+
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="Contact us.html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="the account.html" id="accountLink">حسابي</a></li>
+            <li><a href="Photo gallery.html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="Who are we.html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="Our playgrounds.html" id="facilityFields">ملاعب</a>
+                    <a href="Clubs.html" id="facilityClubs">نوادي</a>
+                    <a href="Hotels.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Restaurants.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="Store.HTML" id="facilityStore">متجر</a>
+                    <a href="Activities.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="Offers.html" id="offersLink">العروض</a></li>
+            <li><a href="schedule.html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <div class="login-section" id="loginSection">
+        <h2 id="loginTitle">تسجيل الدخول</h2>
+        <form class="login-form" id="loginForm">
+            <input type="email" id="emailInput" placeholder="البريد الإلكتروني" required>
+            <input type="password" id="passwordInput" placeholder="كلمة المرور" required>
+            <button type="submit">دخول</button>
+        </form>
+        <div class="message" id="loginMessage"></div>
+    </div>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <script>
+        // خلفية بيضاء مع تمويج أخضر
+        const canvas = document.getElementById('backgroundCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function drawBackground() {
+            ctx.fillStyle = '#FFFFFF'; // أبيض نقي
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const waveCount = 5;
+            for (let i = 0; i < waveCount; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height * (i + 1) / (waveCount + 1));
+                for (let x = 0; x < canvas.width; x++) {
+                    const yOffset = Math.sin((x + Date.now() * 0.001) * 0.01 + i) * 50;
+                    ctx.lineTo(x, canvas.height * (i + 1) / (waveCount + 1) + yOffset);
+                }
+                ctx.strokeStyle = `rgba(34, ${139 + i * 20}, 34, 0.3)`; // تدرج أخضر مستوحى من الخضار
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        function animateBackground() {
+            drawBackground();
+            requestAnimationFrame(animateBackground);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        animateBackground();
+
+        // التحكم بالقائمة الجانبية
+        function toggleControls() {
+            const controlOptions = document.getElementById("controlOptions");
+            controlOptions.classList.toggle("active");
+        }
+
+        // تكبير وتصغير الصفحة
+        let currentZoom = 1;
+        function zoomIn() {
+            currentZoom = Math.min(2, currentZoom + 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(0.5, currentZoom - 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        // تغيير السمة مع الشريط
+        function changeTheme(theme) {
+            const loginSection = document.getElementById("loginSection");
+            const header = document.querySelector("header");
+            const loginButton = document.querySelector(".login-form button");
+            const inputs = document.querySelectorAll(".login-form input");
+
+            if (theme === "green") {
+                loginSection.style.background = "rgba(152, 251, 152, 0.9)";
+                loginSection.style.color = "#1A5C1A";
+                header.style.background = "linear-gradient(135deg, #1A5C1A, #98FB98)";
+                loginButton.style.background = "#1A5C1A";
+                loginButton.style.color = "#fff";
+                loginButton.onmouseover = () => { loginButton.style.background = "#98FB98"; loginButton.style.color = "#1A5C1A"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#1A5C1A"; loginButton.style.color = "#fff"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#1A5C1A";
+                    input.onfocus = () => { input.style.borderColor = "#98FB98"; };
+                    input.onblur = () => { input.style.borderColor = "#1A5C1A"; };
+                });
+            } else if (theme === "blue") {
+                loginSection.style.background = "rgba(96, 165, 250, 0.9)";
+                loginSection.style.color = "#1E3A8A";
+                header.style.background = "linear-gradient(135deg, #1E3A8A, #60A5FA)";
+                loginButton.style.background = "#1E3A8A";
+                loginButton.style.color = "#fff";
+                loginButton.onmouseover = () => { loginButton.style.background = "#60A5FA"; loginButton.style.color = "#1E3A8A"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#1E3A8A"; loginButton.style.color = "#fff"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#1E3A8A";
+                    input.onfocus = () => { input.style.borderColor = "#60A5FA"; };
+                    input.onblur = () => { input.style.borderColor = "#1E3A8A"; };
+                });
+            } else if (theme === "dark") {
+                loginSection.style.background = "rgba(102, 102, 102, 0.9)";
+                loginSection.style.color = "#fff";
+                header.style.background = "linear-gradient(135deg, #333, #666)";
+                loginButton.style.background = "#333";
+                loginButton.style.color = "#fff";
+                loginButton.onmouseover = () => { loginButton.style.background = "#666"; loginButton.style.color = "#fff"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#333"; loginButton.style.color = "#fff"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#333";
+                    input.onfocus = () => { input.style.borderColor = "#666"; };
+                    input.onblur = () => { input.style.borderColor = "#333"; };
+                });
+            } else if (theme === "silver") {
+                loginSection.style.background = "rgba(211, 211, 211, 0.9)";
+                loginSection.style.color = "#333";
+                header.style.background = "linear-gradient(135deg, #A9A9A9, #D3D3D3)";
+                loginButton.style.background = "#A9A9A9";
+                loginButton.style.color = "#fff";
+                loginButton.onmouseover = () => { loginButton.style.background = "#D3D3D3"; loginButton.style.color = "#333"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#A9A9A9"; loginButton.style.color = "#fff"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#A9A9A9";
+                    input.onfocus = () => { input.style.borderColor = "#D3D3D3"; };
+                    input.onblur = () => { input.style.borderColor = "#A9A9A9"; };
+                });
+            } else if (theme === "white") {
+                loginSection.style.background = "rgba(255, 255, 255, 0.9)";
+                loginSection.style.color = "#1A5C1A";
+                header.style.background = "linear-gradient(135deg, #F0F0F0, #FFFFFF)";
+                loginButton.style.background = "#F0F0F0";
+                loginButton.style.color = "#1A5C1A";
+                loginButton.onmouseover = () => { loginButton.style.background = "#FFFFFF"; loginButton.style.color = "#1A5C1A"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#F0F0F0"; loginButton.style.color = "#1A5C1A"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#F0F0F0";
+                    input.onfocus = () => { input.style.borderColor = "#FFFFFF"; };
+                    input.onblur = () => { input.style.borderColor = "#F0F0F0"; };
+                });
+            } else if (theme === "blue-dark") {
+                loginSection.style.background = "rgba(70, 130, 180, 0.9)";
+                loginSection.style.color = "#191970";
+                header.style.background = "linear-gradient(135deg, #191970, #4682B4)";
+                loginButton.style.background = "#191970";
+                loginButton.style.color = "#fff";
+                loginButton.onmouseover = () => { loginButton.style.background = "#4682B4"; loginButton.style.color = "#fff"; };
+                loginButton.onmouseout = () => { loginButton.style.background = "#191970"; loginButton.style.color = "#fff"; };
+                inputs.forEach(input => {
+                    input.style.borderColor = "#191970";
+                    input.onfocus = () => { input.style.borderColor = "#4682B4"; };
+                    input.onblur = () => { input.style.borderColor = "#191970"; };
+                });
+            }
+        }
+
+        // بحث Google
+        function googleSearch() {
+            const searchInput = document.getElementById("googleSearchInput").value;
+            if (searchInput) {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(searchInput)}`, '_blank');
+            }
+        }
+
+        // التحكم بزر البحث
+        function toggleSearch() {
+            const searchContainer = document.getElementById("searchBoxContainer");
+            searchContainer.style.display = searchContainer.style.display === "block" ? "none" : "block";
+        }
+
+        function validateSearchInput() {
+            const searchBox = document.getElementById("searchBox").value;
+            if (searchBox.trim()) {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(searchBox)}`, '_blank');
+            }
+        }
+
+        // تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            const password = this.querySelector('input[type="password"]').value;
+            const message = document.getElementById('loginMessage');
+
+            if (email === "user@example.com" && password === "password123") {
+                message.style.display = 'block';
+                message.style.color = '#1A5C1A';
+                message.textContent = document.documentElement.lang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 
+                                      document.documentElement.lang === 'en' ? 'Login successful!' : 
+                                      'Login bem-sucedido!';
+                setTimeout(() => {
+                    window.location.href = "profile.html"; // استبدل برابط صفحة الملف الشخصي
+                }, 2000);
+            } else {
+                message.style.display = 'block';
+                message.style.color = '#FF0000';
+                message.textContent = document.documentElement.lang === 'ar' ? 'البريد أو كلمة المرور غير صحيحة!' : 
+                                      document.documentElement.lang === 'en' ? 'Email or password incorrect!' : 
+                                      'Email ou senha incorretos!';
+                setTimeout(() => { message.style.display = 'none'; }, 2000);
+            }
+        });
+
+        // تغيير اللغة مع تثبيت الشريط
+        function changeLanguage(lang) {
+            const loginTitle = document.getElementById("loginTitle");
+            const emailInput = document.getElementById("emailInput");
+            const passwordInput = document.getElementById("passwordInput");
+            const loginButton = document.querySelector(".login-form button");
+
+            if (lang === 'ar') {
+                document.documentElement.lang = 'ar';
+                document.body.style.direction = 'rtl';
+                document.getElementById("contactLink").textContent = "اتصل بنا";
+                document.getElementById("accountLink").textContent = "حسابي";
+                document.getElementById("visualFeedLink").textContent = "معرض الصور";
+                document.getElementById("aboutLink").textContent = "من نحن";
+                document.getElementById("facilitiesLink").textContent = "المرافق";
+                document.getElementById("facilityFields").textContent = "ملاعب";
+                document.getElementById("facilityClubs").textContent = "نوادي";
+                document.getElementById("facilityHotels").textContent = "الإقامة في الفنادق";
+                document.getElementById("facilityRestaurants").textContent = "المطاعم";
+                document.getElementById("facilityStore").textContent = "متجر";
+                document.getElementById("facilityActivities").textContent = "أنشطة أخرى";
+                document.getElementById("offersLink").textContent = "العروض";
+                document.getElementById("scheduleLink").textContent = "جدول المواعيد";
+                document.getElementById("searchBox").placeholder = "بحث...";
+                loginTitle.textContent = "تسجيل الدخول";
+                emailInput.placeholder = "البريد الإلكتروني";
+                passwordInput.placeholder = "كلمة المرور";
+                loginButton.textContent = "دخول";
+            } else if (lang === 'en') {
+                document.documentElement.lang = 'en';
+                document.body.style.direction = 'ltr';
+                document.getElementById("contactLink").textContent = "Contact Us";
+                document.getElementById("accountLink").textContent = "My Account";
+                document.getElementById("visualFeedLink").textContent = "Photo Gallery";
+                document.getElementById("aboutLink").textContent = "About Us";
+                document.getElementById("facilitiesLink").textContent = "Facilities";
+                document.getElementById("facilityFields").textContent = "Fields";
+                document.getElementById("facilityClubs").textContent = "Clubs";
+                document.getElementById("facilityHotels").textContent = "Hotels";
+                document.getElementById("facilityRestaurants").textContent = "Restaurants";
+                document.getElementById("facilityStore").textContent = "Store";
+                document.getElementById("facilityActivities").textContent = "Other Activities";
+                document.getElementById("offersLink").textContent = "Offers";
+                document.getElementById("scheduleLink").textContent = "Schedule";
+                document.getElementById("searchBox").placeholder = "Search...";
+                loginTitle.textContent = "Login";
+                emailInput.placeholder = "Email";
+                passwordInput.placeholder = "Password";
+                loginButton.textContent = "Login";
+            } else if (lang === 'pt') {
+                document.documentElement.lang = 'pt';
+                document.body.style.direction = 'ltr';
+                document.getElementById("contactLink").textContent = "Contato";
+                document.getElementById("accountLink").textContent = "Minha Conta";
+                document.getElementById("visualFeedLink").textContent = "Galeria de Fotos";
+                document.getElementById("aboutLink").textContent = "Sobre Nós";
+                document.getElementById("facilitiesLink").textContent = "Instalações";
+                document.getElementById("facilityFields").textContent = "Campos";
+                document.getElementById("facilityClubs").textContent = "Clubes";
+                document.getElementById("facilityHotels").textContent = "Hotéis";
+                document.getElementById("facilityRestaurants").textContent = "Restaurantes";
+                document.getElementById("facilityStore").textContent = "Loja";
+                document.getElementById("facilityActivities").textContent = "Outras Atividades";
+                document.getElementById("offersLink").textContent = "Ofertas";
+                document.getElementById("scheduleLink").textContent = "Horário";
+                document.getElementById("searchBox").placeholder = "Pesquisar...";
+                loginTitle.textContent = "Entrar";
+                emailInput.placeholder = "Email";
+                passwordInput.placeholder = "Senha";
+                loginButton.textContent = "Entrar";
+            }
+        }
+
+        // تحميل الصفحة
+        document.addEventListener("DOMContentLoaded", () => {
+            changeLanguage('ar');
+            changeTheme('green');
+        });
+    </script>
+</body>
+</html>
